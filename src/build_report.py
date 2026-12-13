@@ -87,6 +87,23 @@ def table(head, rows, widths=None, size=9):
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
+
+def link(p, text, url, size=None):
+    """Clickable hyperlink, kept black and underlined (all report text is black)."""
+    rid = p.part.relate_to(url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink', is_external=True)
+    h = OxmlElement('w:hyperlink'); h.set(qn('r:id'), rid)
+    r = OxmlElement('w:r'); rpr = OxmlElement('w:rPr')
+    for tag, val in (('w:rFonts', None), ('w:color', '000000'), ('w:u', 'single')):
+        e = OxmlElement(tag)
+        if tag == 'w:rFonts':
+            for a in ('w:ascii', 'w:hAnsi', 'w:cs'): e.set(qn(a), FONT)
+        else: e.set(qn('w:val'), val)
+        rpr.append(e)
+    if size:
+        sz = OxmlElement('w:sz'); sz.set(qn('w:val'), str(int(size * 2))); rpr.append(sz)
+    r.append(rpr); t = OxmlElement('w:t'); t.text = text; t.set(qn('xml:space'), 'preserve'); r.append(t); h.append(r)
+    p._p.append(h)
+NB_URL = REPO_URL + '/blob/main/notebooks/01_eda.ipynb'
 fig_no = [0]
 def figure(path, caption, width=6.4, crop=None):
     if crop:
@@ -283,21 +300,25 @@ table(['#', 'Hypothesis', 'How we will test it'], [
 
 # =============================== TASK 6 ===============================
 doc.add_heading('6. Repository', level=1)
-para(f"Repository: {REPO_URL}. Folders: data/ (raw, processed and a small sample; the full 1.49 GB dataset is rebuilt by one command), notebooks/01_eda.ipynb (every number and figure in this report), "
+p = para('', bold_lead='Repository: '); link(p, REPO_URL, REPO_URL)
+p = para('', bold_lead='EDA notebook: '); link(p, NB_URL, NB_URL)
+para("Folders: data/ (raw, processed and a small sample; the full 1.49 GB dataset is rebuilt by one command), notebooks/01_eda.ipynb (every number and figure in this report), "
      "src/ (dataset generator and helper scripts), tests/, app/ (web app and Android app), reports/. It has a README with run steps, a requirements.txt, and our AI usage log. "
      "No private data is stored: all photos and customers are synthetic.")
 
 doc.add_heading('References', level=1)
-for ref in [
-    'NCD Risk Factor Collaboration (NCD-RisC) (2016). A century of trends in adult human height. eLife, 5, e13410.',
-    'Gebru, T. et al. (2021). Datasheets for Datasets. Communications of the ACM, 64(12), 86–92.',
-    'Kirillov, A. et al. (2023). Segment Anything. Proceedings of ICCV 2023.',
-    'Bradski, G. (2000). The OpenCV Library. Dr. Dobb\'s Journal of Software Tools. Pandas, Matplotlib and Seaborn documentation.',
-    'Government of Pakistan, Ministry of IT & Telecom (2023). Personal Data Protection Bill (draft).',
-    'Our project kit: Dataset Guide, generate_dataset.py, size_chart.csv, fabric_catalog.csv and templates.json (in the repository).',
+for ref, url in [
+    ('NCD Risk Factor Collaboration (NCD-RisC) (2016). A century of trends in adult human height. eLife, 5, e13410. ', 'https://doi.org/10.7554/eLife.13410'),
+    ('Gebru, T. et al. (2021). Datasheets for Datasets. Communications of the ACM, 64(12), 86–92. ', 'https://doi.org/10.1145/3458723'),
+    ('Kirillov, A. et al. (2023). Segment Anything. Proceedings of ICCV 2023. ', 'https://arxiv.org/abs/2304.02643'),
+    ('Bradski, G. (2000). The OpenCV Library. Dr. Dobb\'s Journal of Software Tools. ', 'https://opencv.org'),
+    ('pandas documentation. ', 'https://pandas.pydata.org/docs/'),
+    ('Matplotlib and Seaborn documentation. ', 'https://seaborn.pydata.org'),
+    ('Government of Pakistan, Ministry of IT & Telecom (2023). Personal Data Protection Bill (draft). ', 'https://moitt.gov.pk'),
+    ('Our project kit and code: Dataset Guide, generate_dataset.py, size_chart.csv, fabric_catalog.csv, templates.json. ', REPO_URL),
 ]:
-    para(ref, style='List Number', size=9, after=1)
-para('AI tools were used for parts of this work. Every use is listed in AI_USAGE_LOG.md in the repository.', bold_lead='AI use. ', size=9)
+    p = para(ref, style='List Number', size=9, after=1); link(p, url, url, size=9)
+p = para('AI tools were used for parts of this work. Every use is listed in ', bold_lead='AI use. ', size=9); link(p, 'AI_USAGE_LOG.md', REPO_URL + '/blob/main/AI_USAGE_LOG.md', size=9); para_end = p.add_run(' in the repository.'); para_end.font.size = Pt(9)
 
 out = os.environ.get('OUT_DOCX') or os.path.join(ROOT, 'reports', 'Assignment-3_Report.docx')
 doc.save(out); print('saved', out)
