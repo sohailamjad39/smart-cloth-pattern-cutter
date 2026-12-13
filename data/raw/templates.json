@@ -1,0 +1,160 @@
+{
+  "name": "Smart Cloth Pattern Cutter - garment templates",
+  "version": "1.0",
+  "units": "inch",
+  "status": "DRAFT. These formulas follow common tailoring practice but MUST be checked by a real tailor before use.",
+  "notes": [
+    "Every piece is a simple block shape (rectangle, trapezoid or triangle). Curves such as the neck line and arm hole are cut INSIDE the block later, so the block is what needs cloth space.",
+    "Polygon points are [x, y] in inches. x runs along the cloth length, y across the cloth width, before any rotation.",
+    "vars are worked out in order. A var can use earlier vars, the measurements and the allowances (seam, hem, ease).",
+    "Allowed functions inside formulas: min, max, abs, round, sqrt.",
+    "rotations_deg lists the turns the nesting step may try. 90 is allowed only when it helps (Phase 1 ignores grain direction).",
+    "Same numbers as the presentation: kurta chest 40, length 40, sleeve 24 gives front 22 x 41.5 and sleeve 15 x 25.5."
+  ],
+  "defaults": { "seam": 0.5, "hem": 1.5, "ease": 1.0 },
+  "allowance_ranges": {
+    "seam": [0.25, 1.0],
+    "hem": [0.5, 3.0],
+    "ease": [0.0, 4.0]
+  },
+  "measurement_ranges": {
+    "chest": { "min": 26, "max": 60, "help": "Round the fullest part of the chest, under the arms." },
+    "waist": { "min": 20, "max": 56, "help": "Round the natural waist." },
+    "hip": { "min": 28, "max": 62, "help": "Round the widest part of the hips." },
+    "shoulder": { "min": 11, "max": 24, "help": "From one shoulder tip to the other, across the back." },
+    "sleeve": { "min": 6, "max": 30, "help": "From the shoulder tip to the wrist (or where the sleeve should end)." },
+    "length": { "min": 24, "max": 52, "help": "Kurta or qameez length, from the shoulder near the neck down to the hem." },
+    "neck": { "min": 11, "max": 22, "help": "Round the base of the neck." },
+    "shalwar_length": { "min": 30, "max": 48, "help": "From the waist down to the ankle." },
+    "bottom_width": { "min": 5, "max": 14, "help": "Width of the shalwar bottom (paincha), laid flat." }
+  },
+  "templates": [
+    {
+      "key": "kurta",
+      "name": "Kurta (men)",
+      "measurements": ["chest", "waist", "hip", "shoulder", "sleeve", "length", "neck"],
+      "pieces": [
+        {
+          "key": "front",
+          "name": "Front panel",
+          "qty": 1,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "chest/2 + ease + 2*seam", "H": "length + hem" },
+          "polygon": [["0", "0"], ["H", "0"], ["H", "W"], ["0", "W"]]
+        },
+        {
+          "key": "back",
+          "name": "Back panel",
+          "qty": 1,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "chest/2 + ease + 2*seam", "H": "length + hem" },
+          "polygon": [["0", "0"], ["H", "0"], ["H", "W"], ["0", "W"]]
+        },
+        {
+          "key": "sleeve",
+          "name": "Sleeve",
+          "qty": 2,
+          "mirror": true,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "chest/4 + 4 + 2*seam", "H": "sleeve + hem", "C": "0.6*W" },
+          "polygon": [["0", "0"], ["H", "(W-C)/2"], ["H", "(W+C)/2"], ["0", "W"]]
+        },
+        {
+          "key": "neck_band",
+          "name": "Neck band",
+          "qty": 1,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "neck + 4.5", "H": "3" },
+          "polygon": [["0", "0"], ["W", "0"], ["W", "H"], ["0", "H"]]
+        },
+        {
+          "key": "side_gusset",
+          "name": "Side piece (kali)",
+          "qty": 2,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "B": "max(hip - chest + 4.5, 4)", "H": "12" },
+          "polygon": [["0", "0"], ["0", "B"], ["H", "B/2"]]
+        }
+      ]
+    },
+    {
+      "key": "qameez",
+      "name": "Qameez (women)",
+      "measurements": ["chest", "waist", "hip", "shoulder", "sleeve", "length", "neck"],
+      "pieces": [
+        {
+          "key": "front",
+          "name": "Front panel",
+          "qty": 1,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "chest/2 + ease + 0.5 + 2*seam", "H": "length + hem" },
+          "polygon": [["0", "0"], ["H", "0"], ["H", "W"], ["0", "W"]]
+        },
+        {
+          "key": "back",
+          "name": "Back panel",
+          "qty": 1,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "chest/2 + ease + 0.5 + 2*seam", "H": "length + hem" },
+          "polygon": [["0", "0"], ["H", "0"], ["H", "W"], ["0", "W"]]
+        },
+        {
+          "key": "sleeve",
+          "name": "Sleeve",
+          "qty": 2,
+          "mirror": true,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "chest/4 + 3.5 + 2*seam", "H": "sleeve + hem", "C": "0.65*W" },
+          "polygon": [["0", "0"], ["H", "(W-C)/2"], ["H", "(W+C)/2"], ["0", "W"]]
+        },
+        {
+          "key": "neck_facing",
+          "name": "Neck facing (front and back)",
+          "qty": 2,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "neck/2 + 4", "H": "9" },
+          "polygon": [["0", "0"], ["W", "0"], ["W", "H"], ["0", "H"]]
+        },
+        {
+          "key": "side_gusset",
+          "name": "Side piece (kali)",
+          "qty": 2,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "B": "max(hip - chest + 3, 3)", "H": "length*0.35" },
+          "polygon": [["0", "0"], ["0", "B"], ["H", "B/2"]]
+        }
+      ]
+    },
+    {
+      "key": "shalwar",
+      "name": "Shalwar",
+      "measurements": ["waist", "hip", "shalwar_length", "bottom_width"],
+      "pieces": [
+        {
+          "key": "leg_panel",
+          "name": "Leg panel",
+          "qty": 2,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "hip/2 + 8 + 2*seam", "H": "shalwar_length + 2.5 + hem" },
+          "polygon": [["0", "0"], ["H", "0"], ["H", "W"], ["0", "W"]]
+        },
+        {
+          "key": "kali",
+          "name": "Crotch piece (kali)",
+          "qty": 2,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "B": "hip/3", "H": "shalwar_length*0.55" },
+          "polygon": [["0", "0"], ["0", "B"], ["H", "B/2"]]
+        },
+        {
+          "key": "bottom_cuff",
+          "name": "Bottom cuff (paincha)",
+          "qty": 2,
+          "rotations_deg": [0, 180, 90],
+          "vars": { "W": "bottom_width*2 + 2*seam", "H": "4" },
+          "polygon": [["0", "0"], ["W", "0"], ["W", "H"], ["0", "H"]]
+        }
+      ]
+    }
+  ]
+}

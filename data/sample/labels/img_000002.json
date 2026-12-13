@@ -1,0 +1,72 @@
+{
+ "image": "img_000002.jpg",
+ "mask_full": "img_000002_full.png",
+ "mask_visible": "img_000002_visible.png",
+ "width": 960,
+ "height": 1280,
+ "corner_order": "c1=(0,0) c2=(length,0) c3=(length,width) c4=(0,width) in the cloth's own frame",
+ "corners_px": [
+  [
+   757.42,
+   492.85
+  ],
+  [
+   704.42,
+   1155.52
+  ],
+  [
+   25.63,
+   1045.88
+  ],
+  [
+   176.26,
+   432.91
+  ]
+ ],
+ "corner_visibility": [
+  2,
+  2,
+  2,
+  2
+ ],
+ "real_length_in": 40.25,
+ "real_width_in": 39.5,
+ "real_area_in2": 1589.88,
+ "typed_length_in": 40.0,
+ "typed_width_in": 39.5,
+ "typed_case": "exact",
+ "rectify_ppi": 20,
+ "H_image_to_flat": [
+  [
+   -0.1801678616344275,
+   1.7469307954038413,
+   -724.508538971927
+  ],
+  [
+   -1.567149464562438,
+   -0.12533624129219384,
+   1248.7569200913667
+  ],
+  [
+   7.078083888387831e-05,
+   0.0003462239106566333,
+   1.0
+  ]
+ ],
+ "fabric": "cambric",
+ "colour": "bottle green",
+ "background": "tiles",
+ "camera": {
+  "focal_px": 1162.11,
+  "pitch_deg": -17.8,
+  "yaw_deg": 3.42,
+  "roll_deg": -0.48,
+  "cloth_turn_on_table_deg": 98.68
+ },
+ "occluder": null,
+ "cut_off": false,
+ "blur_sigma": 0.46,
+ "contrast_deltaE": 84.9,
+ "difficulty": "medium",
+ "cloth_pixels_visible": 410304
+}

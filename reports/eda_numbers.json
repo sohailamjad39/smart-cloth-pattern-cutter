@@ -1,0 +1,275 @@
+{
+ "quality": {
+  "photo_rows": 7500,
+  "photo_missing_cells": 0,
+  "photo_dup_images": 0,
+  "occluder_share": 14.4,
+  "cut_off_share": 0.3,
+  "difficulty_pct": {
+   "hard": 44.7,
+   "medium": 39.6,
+   "easy": 15.6
+  },
+  "typed_case_pct": {
+   "exact": 88.6,
+   "small_measuring_error": 6.6,
+   "wrong_width_aspect_mismatch": 2.6,
+   "length_width_swapped": 2.2
+  },
+  "split_counts": {
+   "train": 5278,
+   "val": 1125,
+   "test": 1097
+  },
+  "raw_rows": 10059,
+  "clean_rows": 10000,
+  "raw_missing_cells": 3957,
+  "raw_dup_rows": 59,
+  "issues": {
+   "missing": 3935,
+   "entered_in_cm": 1557,
+   "inconsistent_label": 1437,
+   "decimal_point_slip": 1040,
+   "disguised_missing": 1015,
+   "noise": 977,
+   "duplicate_row": 59
+  },
+  "gender_labels_raw": {
+   "F": 4342,
+   "M": 4271,
+   "m": 256,
+   "f": 254,
+   "Female": 246,
+   "male": 242,
+   "Male": 239,
+   "female": 209
+  },
+  "raw_outlier_cells_3iqr": 3635,
+  "jobs_case": {
+   "normal": 7528,
+   "tight": 1447,
+   "too_small_by_area": 1025
+  },
+  "template_counts": {
+   "qameez": 3475,
+   "kurta": 3447,
+   "shalwar": 3078
+  },
+  "gender_counts": {
+   "F": 5021,
+   "M": 4979
+  }
+ },
+ "photo_desc": {
+  "real_length_in": {
+   "mean": 83.23,
+   "std": 26.98,
+   "min": 30.25,
+   "50%": 80.0,
+   "max": 130.0
+  },
+  "real_width_in": {
+   "mean": 45.13,
+   "std": 8.81,
+   "min": 28.0,
+   "50%": 45.0,
+   "max": 62.0
+  },
+  "contrast_deltaE": {
+   "mean": 77.48,
+   "std": 37.52,
+   "min": 0.8,
+   "50%": 71.7,
+   "max": 196.1
+  },
+  "pitch_deg": {
+   "mean": -0.32,
+   "std": 16.2,
+   "min": -28.64,
+   "50%": -0.42,
+   "max": 28.65
+  },
+  "blur_sigma": {
+   "mean": 0.43,
+   "std": 0.5,
+   "min": -1.0,
+   "50%": 0.39,
+   "max": 1.5
+  }
+ },
+ "cust_desc": {
+  "M": {
+   "height_in": [
+    67.02,
+    2.77
+   ],
+   "chest_in": [
+    39.57,
+    3.29
+   ],
+   "waist_in": [
+    35.55,
+    3.55
+   ],
+   "hip_in": [
+    41.05,
+    3.59
+   ],
+   "shoulder_in": [
+    17.47,
+    1.17
+   ],
+   "sleeve_in": [
+    24.12,
+    1.16
+   ]
+  },
+  "F": {
+   "height_in": [
+    62.02,
+    2.61
+   ],
+   "chest_in": [
+    36.04,
+    3.21
+   ],
+   "waist_in": [
+    29.89,
+    3.31
+   ],
+   "hip_in": [
+    39.05,
+    3.64
+   ],
+   "shoulder_in": [
+    14.62,
+    0.94
+   ],
+   "sleeve_in": [
+    22.01,
+    1.11
+   ]
+  }
+ },
+ "det": {
+  "n": 1097,
+  "mean_iou": 0.927,
+  "median_iou": 0.968,
+  "share_ge_090": 89.5,
+  "mean_ms": 53.0,
+  "q1": 0.939,
+  "q3": 0.98,
+  "min": 0.0,
+  "share_lt_05": 2.9
+ },
+ "corr_contrast_iou": 0.048,
+ "iou_by_band": {
+  "<15": {
+   "mean": 0.567,
+   "count": 11
+  },
+  "15-25": {
+   "mean": 0.883,
+   "count": 57
+  },
+  "25-40": {
+   "mean": 0.922,
+   "count": 134
+  },
+  "40-60": {
+   "mean": 0.929,
+   "count": 249
+  },
+  "60+": {
+   "mean": 0.937,
+   "count": 646
+  }
+ },
+ "iou_by_condition": {
+  "clean photo": {
+   "mean": 0.933,
+   "median": 0.969,
+   "count": 924
+  },
+  "corner cut off": {
+   "mean": 0.858,
+   "median": 0.909,
+   "count": 3
+  },
+  "hand or tape on top": {
+   "mean": 0.893,
+   "median": 0.96,
+   "count": 170
+  }
+ },
+ "iou_by_difficulty": {
+  "easy": {
+   "mean": 0.96,
+   "count": 160
+  },
+  "hard": {
+   "mean": 0.907,
+   "count": 483
+  },
+  "medium": {
+   "mean": 0.937,
+   "count": 454
+  }
+ },
+ "iou_by_background": {
+  "concrete": {
+   "mean": 0.948,
+   "count": 214
+  },
+  "cutting_mat": {
+   "mean": 0.924,
+   "count": 238
+  },
+  "striped_rug": {
+   "mean": 0.914,
+   "count": 229
+  },
+  "tiles": {
+   "mean": 0.921,
+   "count": 200
+  },
+  "wood": {
+   "mean": 0.929,
+   "count": 216
+  }
+ },
+ "corr_chest": {
+  "height": 0.33,
+  "chest": 1.0,
+  "waist": 0.85,
+  "hip": 0.88,
+  "shoulder": 0.83,
+  "neck": 0.85,
+  "sleeve": 0.33
+ },
+ "need_pct_by_case": {
+  "normal": {
+   "min": 60.4,
+   "50%": 72.0,
+   "max": 85.0
+  },
+  "tight": {
+   "min": 85.0,
+   "50%": 89.2,
+   "max": 94.9
+  },
+  "too_small_by_area": {
+   "min": 103.3,
+   "50%": 115.7,
+   "max": 131.6
+  }
+ },
+ "height_mean_in": {
+  "F": 62.02,
+  "M": 67.02
+ },
+ "chest_inside_chart_pct": {
+  "M": 86.6,
+  "F": 96.6
+ }
+}

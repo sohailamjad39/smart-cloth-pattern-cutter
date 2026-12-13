@@ -1,0 +1,72 @@
+{
+ "image": "img_000004.jpg",
+ "mask_full": "img_000004_full.png",
+ "mask_visible": "img_000004_visible.png",
+ "width": 1280,
+ "height": 960,
+ "corner_order": "c1=(0,0) c2=(length,0) c3=(length,width) c4=(0,width) in the cloth's own frame",
+ "corners_px": [
+  [
+   175.65,
+   204.59
+  ],
+  [
+   1065.61,
+   307.81
+  ],
+  [
+   1040.84,
+   896.65
+  ],
+  [
+   47.5,
+   773.15
+  ]
+ ],
+ "corner_visibility": [
+  2,
+  2,
+  2,
+  2
+ ],
+ "real_length_in": 80.0,
+ "real_width_in": 50.0,
+ "real_area_in2": 4000.0,
+ "typed_length_in": 81.0,
+ "typed_width_in": 51.5,
+ "typed_case": "small_measuring_error",
+ "rectify_ppi": 20,
+ "H_image_to_flat": [
+  [
+   1.847994520612592,
+   0.41652579850020754,
+   -409.81021884634333
+  ],
+  [
+   -0.2311854311664801,
+   1.9932953955549795,
+   -367.2000829302492
+  ],
+  [
+   -9.647559990354486e-06,
+   0.00021134328346572028,
+   1.0
+  ]
+ ],
+ "fabric": "karandi",
+ "colour": "red",
+ "background": "cutting_mat",
+ "camera": {
+  "focal_px": 1223.7,
+  "pitch_deg": -13.3,
+  "yaw_deg": 0.29,
+  "roll_deg": 3.86,
+  "cloth_turn_on_table_deg": 3.08
+ },
+ "occluder": null,
+ "cut_off": false,
+ "blur_sigma": 0.08,
+ "contrast_deltaE": 76.4,
+ "difficulty": "medium",
+ "cloth_pixels_visible": 553438
+}

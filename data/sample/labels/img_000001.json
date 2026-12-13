@@ -1,0 +1,72 @@
+{
+ "image": "img_000001.jpg",
+ "mask_full": "img_000001_full.png",
+ "mask_visible": "img_000001_visible.png",
+ "width": 1280,
+ "height": 960,
+ "corner_order": "c1=(0,0) c2=(length,0) c3=(length,width) c4=(0,width) in the cloth's own frame",
+ "corners_px": [
+  [
+   428.94,
+   428.27
+  ],
+  [
+   1051.13,
+   432.72
+  ],
+  [
+   1085.01,
+   757.35
+  ],
+  [
+   416.49,
+   761.49
+  ]
+ ],
+ "corner_visibility": [
+  2,
+  2,
+  2,
+  2
+ ],
+ "real_length_in": 102.75,
+ "real_width_in": 53.0,
+ "real_area_in2": 5445.75,
+ "typed_length_in": 103.0,
+ "typed_width_in": 53.0,
+ "typed_case": "exact",
+ "rectify_ppi": 20,
+ "H_image_to_flat": [
+  [
+   3.4960156427650206,
+   0.13063935355427256,
+   -1555.52761147816
+  ],
+  [
+   -0.026588401860562185,
+   3.71550983458329,
+   -1579.8329146788926
+  ],
+  [
+   -4.527860912002418e-05,
+   0.0002458112034729114,
+   1.0
+  ]
+ ],
+ "fabric": "cotton",
+ "colour": "brown",
+ "background": "striped_rug",
+ "camera": {
+  "focal_px": 1314.78,
+  "pitch_deg": -16.72,
+  "yaw_deg": -1.56,
+  "roll_deg": 5.01,
+  "cloth_turn_on_table_deg": -5.39
+ },
+ "occluder": null,
+ "cut_off": false,
+ "blur_sigma": 0.26,
+ "contrast_deltaE": 36.7,
+ "difficulty": "medium",
+ "cloth_pixels_visible": 212235
+}

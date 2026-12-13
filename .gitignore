@@ -1,0 +1,8 @@
+scpc_dataset/
+__pycache__/
+.ipynb_checkpoints/
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/local.properties
+*.apk

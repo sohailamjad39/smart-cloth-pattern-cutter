@@ -1,0 +1,70 @@
+{
+  "about": "3 worked cutting jobs, worked out by hand from templates.json (seam 0.5, hem 1.5, ease 1.0, inches). Use them as unit-test answers: your pattern code must give exactly these pieces. best_possible_utilization_pct = pieces area / cloth area (an upper limit; the real layout will be lower or equal).",
+  "jobs": [
+    {
+      "job_id": "J000001",
+      "customer_id": "C000001",
+      "template": "kurta",
+      "measurements_in": { "chest": 40, "waist": 36, "hip": 42, "shoulder": 17.5, "sleeve": 24, "length": 40, "neck": 15.5 },
+      "allowances_in": { "seam": 0.5, "hem": 1.5, "ease": 1.0 },
+      "cloth": { "length_in": 70, "width_in": 44, "area_in2": 3080, "fabric": "cotton", "colour": "white" },
+      "pieces": [
+        { "piece": "front", "copy": 1, "polygon_in": [[0, 0], [41.5, 0], [41.5, 22], [0, 22]], "width_in": 41.5, "height_in": 22, "area_in2": 913 },
+        { "piece": "back", "copy": 1, "polygon_in": [[0, 0], [41.5, 0], [41.5, 22], [0, 22]], "width_in": 41.5, "height_in": 22, "area_in2": 913 },
+        { "piece": "sleeve", "copy": 1, "polygon_in": [[0, 0], [25.5, 3], [25.5, 12], [0, 15]], "width_in": 25.5, "height_in": 15, "area_in2": 306 },
+        { "piece": "sleeve", "copy": 2, "polygon_in": [[0, 0], [25.5, 3], [25.5, 12], [0, 15]], "width_in": 25.5, "height_in": 15, "area_in2": 306 },
+        { "piece": "neck_band", "copy": 1, "polygon_in": [[0, 0], [20, 0], [20, 3], [0, 3]], "width_in": 20, "height_in": 3, "area_in2": 60 },
+        { "piece": "side_gusset", "copy": 1, "polygon_in": [[0, 0], [0, 6.5], [12, 3.25]], "width_in": 12, "height_in": 6.5, "area_in2": 39 },
+        { "piece": "side_gusset", "copy": 2, "polygon_in": [[0, 0], [0, 6.5], [12, 3.25]], "width_in": 12, "height_in": 6.5, "area_in2": 39 }
+      ],
+      "pieces_count": 7,
+      "pieces_area_in2": 2576,
+      "best_possible_utilization_pct": 83.64,
+      "case": "normal",
+      "check": "A valid layout exists: front + back side by side across the 44 in width (22 + 22), both sleeves next to them, neck band and side pieces in the gap."
+    },
+    {
+      "job_id": "J000002",
+      "customer_id": "C000002",
+      "template": "qameez",
+      "measurements_in": { "chest": 36, "waist": 30, "hip": 39, "shoulder": 14.5, "sleeve": 22, "length": 40, "neck": 13.5 },
+      "allowances_in": { "seam": 0.5, "hem": 1.5, "ease": 1.0 },
+      "cloth": { "length_in": 80, "width_in": 44, "area_in2": 3520, "fabric": "lawn", "colour": "peach" },
+      "pieces": [
+        { "piece": "front", "copy": 1, "polygon_in": [[0, 0], [41.5, 0], [41.5, 20.5], [0, 20.5]], "width_in": 41.5, "height_in": 20.5, "area_in2": 850.75 },
+        { "piece": "back", "copy": 1, "polygon_in": [[0, 0], [41.5, 0], [41.5, 20.5], [0, 20.5]], "width_in": 41.5, "height_in": 20.5, "area_in2": 850.75 },
+        { "piece": "sleeve", "copy": 1, "polygon_in": [[0, 0], [23.5, 2.3625], [23.5, 11.1375], [0, 13.5]], "width_in": 23.5, "height_in": 13.5, "area_in2": 261.73 },
+        { "piece": "sleeve", "copy": 2, "polygon_in": [[0, 0], [23.5, 2.3625], [23.5, 11.1375], [0, 13.5]], "width_in": 23.5, "height_in": 13.5, "area_in2": 261.73 },
+        { "piece": "neck_facing", "copy": 1, "polygon_in": [[0, 0], [10.75, 0], [10.75, 9], [0, 9]], "width_in": 10.75, "height_in": 9, "area_in2": 96.75 },
+        { "piece": "neck_facing", "copy": 2, "polygon_in": [[0, 0], [10.75, 0], [10.75, 9], [0, 9]], "width_in": 10.75, "height_in": 9, "area_in2": 96.75 },
+        { "piece": "side_gusset", "copy": 1, "polygon_in": [[0, 0], [0, 6], [14, 3]], "width_in": 14, "height_in": 6, "area_in2": 42 },
+        { "piece": "side_gusset", "copy": 2, "polygon_in": [[0, 0], [0, 6], [14, 3]], "width_in": 14, "height_in": 6, "area_in2": 42 }
+      ],
+      "pieces_count": 8,
+      "pieces_area_in2": 2502.46,
+      "best_possible_utilization_pct": 71.09,
+      "case": "normal"
+    },
+    {
+      "job_id": "J000003",
+      "customer_id": "C000003",
+      "template": "shalwar",
+      "measurements_in": { "waist": 38.5, "hip": 43.5, "shalwar_length": 41.5, "bottom_width": 9.5 },
+      "allowances_in": { "seam": 0.5, "hem": 1.5, "ease": 1.0 },
+      "cloth": { "length_in": 98, "width_in": 58, "area_in2": 5684, "fabric": "wash-and-wear", "colour": "khaki" },
+      "pieces": [
+        { "piece": "leg_panel", "copy": 1, "polygon_in": [[0, 0], [45.5, 0], [45.5, 30.75], [0, 30.75]], "width_in": 45.5, "height_in": 30.75, "area_in2": 1399.13 },
+        { "piece": "leg_panel", "copy": 2, "polygon_in": [[0, 0], [45.5, 0], [45.5, 30.75], [0, 30.75]], "width_in": 45.5, "height_in": 30.75, "area_in2": 1399.13 },
+        { "piece": "kali", "copy": 1, "polygon_in": [[0, 0], [0, 14.5], [22.825, 7.25]], "width_in": 22.83, "height_in": 14.5, "area_in2": 165.48 },
+        { "piece": "kali", "copy": 2, "polygon_in": [[0, 0], [0, 14.5], [22.825, 7.25]], "width_in": 22.83, "height_in": 14.5, "area_in2": 165.48 },
+        { "piece": "bottom_cuff", "copy": 1, "polygon_in": [[0, 0], [20, 0], [20, 4], [0, 4]], "width_in": 20, "height_in": 4, "area_in2": 80 },
+        { "piece": "bottom_cuff", "copy": 2, "polygon_in": [[0, 0], [20, 0], [20, 4], [0, 4]], "width_in": 20, "height_in": 4, "area_in2": 80 }
+      ],
+      "pieces_count": 6,
+      "pieces_area_in2": 3289.22,
+      "best_possible_utilization_pct": 57.87,
+      "case": "normal",
+      "check": "The two leg panels (30.75 in wide) cannot sit side by side across 58 in, so they must go one after the other along the length. This is a good test that the nesting step tries different orders."
+    }
+  ]
+}

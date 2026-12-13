@@ -1,0 +1,72 @@
+{
+ "image": "img_001310.jpg",
+ "mask_full": "img_001310_full.png",
+ "mask_visible": "img_001310_visible.png",
+ "width": 960,
+ "height": 1280,
+ "corner_order": "c1=(0,0) c2=(length,0) c3=(length,width) c4=(0,width) in the cloth's own frame",
+ "corners_px": [
+  [
+   34.53,
+   486.87
+  ],
+  [
+   767.91,
+   567.94
+  ],
+  [
+   718.66,
+   783.05
+  ],
+  [
+   25.66,
+   726.22
+  ]
+ ],
+ "corner_visibility": [
+  2,
+  2,
+  2,
+  2
+ ],
+ "real_length_in": 118.0,
+ "real_width_in": 40.0,
+ "real_area_in2": 4720.0,
+ "typed_length_in": 118.0,
+ "typed_width_in": 40.0,
+ "typed_case": "exact",
+ "rectify_ppi": 20,
+ "H_image_to_flat": [
+  [
+   2.5912541011398704,
+   0.09606218331457786,
+   -136.2535507693424
+  ],
+  [
+   -0.3060068728293153,
+   2.7683052431826063,
+   -1337.233864686249
+  ],
+  [
+   -7.995979375675551e-05,
+   -0.00022899715124610276,
+   1.0
+  ]
+ ],
+ "fabric": "wash-and-wear",
+ "colour": "black",
+ "background": "cutting_mat",
+ "camera": {
+  "focal_px": 1334.79,
+  "pitch_deg": 21.2,
+  "yaw_deg": -4.57,
+  "roll_deg": -6.8,
+  "cloth_turn_on_table_deg": 14.86
+ },
+ "occluder": null,
+ "cut_off": false,
+ "blur_sigma": 0.39,
+ "contrast_deltaE": 26.3,
+ "difficulty": "medium",
+ "cloth_pixels_visible": 164114
+}

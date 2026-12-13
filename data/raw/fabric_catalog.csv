@@ -1,0 +1,9 @@
+fabric,used_for,common_widths_in,common_cut_lengths_m,texture_level,season,detect_difficulty,notes
+lawn,qameez|shalwar,40|44|50,2.5|3.0,low,summer,medium,"Thin and light. Printed lawn is out of scope in Phase 1 (plain cloth only)."
+cambric,qameez|kurta,40|44,2.5|3.0,low,summer,easy,"Smooth plain weave. Good first test fabric."
+cotton,kurta|qameez|shalwar,44|54|58,2.5|4.5,medium,all,easy,"Most common plain cloth for tests."
+wash-and-wear,kurta|shalwar,54|58|60,4.0|4.5,low,all,medium,"Men's suit cloth. Often bought as one long piece for kurta + shalwar."
+khaddar,kurta|qameez|shalwar,44|54,2.5|4.5,high,winter,easy,"Rough hand-loom look. Strong texture helps edge finding."
+karandi,kurta|qameez,44|54,2.5|4.5,high,winter,easy,"Thick winter weave."
+linen,kurta|qameez,44|54|58,2.5|4.5,medium,summer,medium,"Creases easily. Good test for folds."
+silk,qameez,40|44,2.5|3.0,very low (shiny),festive,hard,"Shine and reflections make the edge hard to find."

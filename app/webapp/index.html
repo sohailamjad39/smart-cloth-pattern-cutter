@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#262262">
+<title>Smart Cloth Pattern Cutter</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3" fill="#262262"/><path d="M7 9h9v14H7zM18 9h7v6h-7zM18 17h7v6h-7z" fill="none" stroke="#bf8b2e" stroke-width="1.6"/></svg>
+    <div><b>Smart Cloth Pattern Cutter</b><small>Photo in. Cutting layout out.</small></div>
+  </div>
+  <nav id="nav">
+    <button data-view="job" class="active">New job</button>
+    <button data-view="saved">Saved jobs</button>
+    <button data-view="customers">Customers</button>
+    <button data-view="dataset" id="navDataset" hidden>Dataset</button>
+    <button data-view="about">About</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ NEW JOB ============ -->
+<section id="view-job" class="view active">
+  <ol class="stepper" id="stepper">
+    <li data-step="1" class="active"><span>1</span>Photo</li>
+    <li data-step="2"><span>2</span>Boundary</li>
+    <li data-step="3"><span>3</span>Cloth size</li>
+    <li data-step="4"><span>4</span>Garment</li>
+    <li data-step="5"><span>5</span>Layout</li>
+    <li data-step="6"><span>6</span>Export</li>
+  </ol>
+
+  <!-- step 1 -->
+  <div class="step" id="step1">
+    <div class="card">
+      <h2>Take or upload a photo of the cloth</h2>
+      <p class="muted">Lay the cloth flat on a table or floor. All 4 corners should be in the photo. JPG, PNG or WEBP.</p>
+      <div class="drop" id="drop">
+        <p><b>Drop a photo here</b> or</p>
+        <div class="row center">
+          <label class="btn primary">Take photo<input type="file" id="fileCamera" accept="image/*" capture="environment" hidden></label>
+          <label class="btn">Choose file<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/*" hidden></label>
+        </div>
+      </div>
+      <p class="error" id="fileError" hidden></p>
+      <h3>Or try a sample photo from our dataset</h3>
+      <div class="samples" id="samples"></div>
+    </div>
+  </div>
+
+  <!-- step 2 -->
+  <div class="step" id="step2" hidden>
+    <div class="grid2">
+      <div class="card">
+        <div class="row between"><h2>Cloth boundary</h2><span class="pill" id="confPill"></span></div>
+        <p class="muted">The 4 gold dots are the cloth corners. Drag any dot to fix it.</p>
+        <div class="canvasWrap"><canvas id="cvPhoto"></canvas></div>
+        <div class="row">
+          <button class="btn" id="btnRedetect">Find corners again</button>
+          <button class="btn" id="btnResetCorners">Reset to box</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Top-down view</h2>
+        <p class="muted">The photo flattened with a homography (as if seen from straight above).</p>
+        <div class="canvasWrap flat"><canvas id="cvFlat"></canvas></div>
+        <div class="row end"><button class="btn primary" data-go="3">Next: cloth size</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- step 3 -->
+  <div class="step" id="step3" hidden>
+    <div class="card narrow">
+      <div class="row between"><h2>Real cloth size</h2>
+        <div class="toggle" id="unitToggle"><button data-unit="in" class="on">inch</button><button data-unit="cm">cm</button></div>
+      </div>
+      <p class="muted">Measure the cloth with a tape and type its size. We use it to turn pixels into inches.</p>
+      <div class="form2">
+        <label><span>Length (<span class="unit">in</span>)</span><input type="number" id="clothL" min="1" step="0.25" inputmode="decimal"></label>
+        <label><span>Width (<span class="unit">in</span>)</span><input type="number" id="clothW" min="1" step="0.25" inputmode="decimal"></label>
+        <label>Fabric<select id="fabric"></select></label>
+        <label><span>Gap between pieces (<span class="unit">in</span>)</span><input type="number" id="gap" min="0" max="2" step="0.25" value="0"></label>
+      </div>
+      <div id="aspectBox" class="notice" hidden></div>
+      <p class="muted small" id="fabricNote"></p>
+      <div class="row between"><button class="btn" data-go="2">Back</button><button class="btn primary" id="btnSizeNext">Next: garment</button></div>
+    </div>
+  </div>
+
+  <!-- step 4 -->
+  <div class="step" id="step4" hidden>
+    <div class="card">
+      <h2>Garment and measurements</h2>
+      <div class="tpls" id="tpls"></div>
+      <div class="row wrap">
+        <label class="inline">Fill from customer <select id="pickCustomer"><option value="">-</option></select></label>
+        <label class="inline">or size chart <select id="pickSize"><option value="">-</option></select></label>
+      </div>
+      <div class="form3" id="measForm"></div>
+      <h3>Allowances <span class="muted small">(inches)</span></h3>
+      <div class="form3" id="allowForm"></div>
+      <div class="row between"><button class="btn" data-go="3">Back</button><button class="btn primary" id="btnMakeLayout">Make cutting layout</button></div>
+    </div>
+  </div>
+
+  <!-- step 5 -->
+  <div class="step" id="step5" hidden>
+    <div class="grid-layout">
+      <div class="card">
+        <div class="row between wrap"><h2>Cutting layout</h2>
+          <div class="toggle" id="viewToggle"><button data-mode="photo" class="on">On my photo</button><button data-mode="plan">Flat plan</button></div>
+          <div class="row">
+            <button class="btn sm" id="btnRot90" disabled>Rotate 90°</button>
+            <button class="btn sm" id="btnRot180" disabled>Rotate 180°</button>
+            <button class="btn sm" id="btnRenest">Auto place again</button>
+          </div>
+        </div>
+        <p class="muted small">"On my photo" shows the pieces on your cloth in true size and perspective. Tap a piece to select it, drag to move it. Red = overlapping or outside the cloth. Dashed lines: slits, folds, darts; arrows: straight grain.</p>
+        <div class="canvasWrap layout"><canvas id="cvLayout"></canvas></div>
+        <div id="layoutMsg"></div>
+      </div>
+      <div class="card">
+        <h2>Results</h2>
+        <div class="stats" id="stats"></div>
+        <h3>Pieces</h3>
+        <div class="tableWrap"><table class="tbl" id="piecesTbl"></table></div>
+        <div class="row between"><button class="btn" data-go="4">Back</button><button class="btn primary" id="btnToExport">Next: export</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- step 6 -->
+  <div class="step" id="step6" hidden>
+    <div class="card narrow">
+      <h2>Export and save</h2>
+      <img id="exportPhotoPreview" class="preview" alt="Pattern on the cloth photo">
+      <img id="exportPreview" class="preview" alt="Layout preview" style="margin-top:8px">
+      <div class="row wrap">
+        <button class="btn" id="btnPhotoPng">Download photo with pattern</button>
+        <button class="btn" id="btnPng">Download plan PNG</button>
+        <button class="btn" id="btnPdf">Download real-scale PDF</button>
+        <button class="btn" id="btnJson">Download job JSON</button>
+      </div>
+      <p class="muted small">Print the PDF at 100% (no "fit to page"). The 1 inch check square must measure exactly 1 inch.</p>
+      <h3>Save this job</h3>
+      <div class="form2">
+        <label>Job name<input type="text" id="jobName" maxlength="60"></label>
+        <label>Customer<input type="text" id="jobCustomer" maxlength="60"></label>
+      </div>
+      <div class="row between"><button class="btn" data-go="5">Back</button>
+        <div class="row"><button class="btn" id="btnNewJob">Start new job</button><button class="btn primary" id="btnSave">Save job</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAVED ============ -->
+<section id="view-saved" class="view">
+  <div class="row between"><h2>Saved jobs</h2><span class="muted" id="savedCount"></span></div>
+  <div class="jobs" id="jobsList"></div>
+</section>
+
+<!-- ============ CUSTOMERS ============ -->
+<section id="view-customers" class="view">
+  <div class="card">
+    <div class="row between wrap"><h2>Sample customers</h2><input type="search" id="custSearch" placeholder="Search id, gender, garment"></div>
+    <p class="muted small">40 ready customers from customers_sample.csv (inches). Press "Use" to start a job with their sizes.</p>
+    <div class="tableWrap"><table class="tbl" id="custTbl"></table></div>
+  </div>
+  <div class="card">
+    <h2>Size chart</h2>
+    <div class="tableWrap"><table class="tbl" id="sizeTbl"></table></div>
+  </div>
+  <div class="card">
+    <h2>Fabric catalog</h2>
+    <div class="tableWrap"><table class="tbl" id="fabTbl"></table></div>
+  </div>
+</section>
+
+<!-- ============ DATASET (web server only) ============ -->
+<section id="view-dataset" class="view">
+  <div class="card">
+    <div class="row between wrap"><h2>Generated dataset</h2><span class="muted" id="dsPath"></span></div>
+    <div class="stats" id="dsStats"></div>
+    <div class="charts" id="dsCharts"></div>
+  </div>
+  <div class="card">
+    <div class="row between wrap"><h2>Detector evaluation</h2>
+      <div class="row"><label class="inline">Photos <select id="evalN"><option>25</option><option selected>50</option><option>100</option><option>200</option></select></label>
+      <label class="inline">Split <select id="evalSplit"><option>test</option><option>val</option><option>train</option></select></label>
+      <button class="btn primary" id="btnEval">Run</button></div></div>
+    <p class="muted small">Runs the app's own corner finder on dataset photos and compares with the exact labels. Goal: mask IoU ≥ 0.90.</p>
+    <div id="evalOut"></div>
+  </div>
+  <div class="card">
+    <div class="row between wrap"><h2>Browse photos</h2>
+      <div class="row"><select id="dsFilter"><option value="">all difficulties</option><option>easy</option><option>medium</option><option>hard</option></select>
+      <button class="btn" id="btnShuffle">Show other photos</button></div></div>
+    <p class="muted small">Green = true corners from the label. Gold = what the app finds.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="view-about" class="view">
+  <div class="card narrow">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li><b>Detect</b> - the cloth colour is split from the table colours, the biggest cloth blob is kept and cut down to 4 corners.</li>
+      <li><b>Calibrate</b> - a homography flattens the photo; the typed size turns pixels into inches. A size that does not match the photo shape gives a warning.</li>
+      <li><b>Generate</b> - pattern pieces come from the formulas in templates.json (seam, hem, ease included).</li>
+      <li><b>Nest</b> - bottom-left-fill, biggest pieces first, many orders tried; the layout with the shortest used length wins.</li>
+      <li><b>Export</b> - PNG preview and a real-scale PDF with a 1 inch check square.</li>
+    </ol>
+    <h3>Quality targets</h3>
+    <ul class="how"><li>Mask IoU ≥ 0.90</li><li>Size error ≤ 2%</li><li>0 overlapping pieces</li><li>&lt; 30 s per job</li></ul>
+    <p class="muted small">NUTECH · Data Science semester project · 2026. Pattern formulas are typical tailoring values and must be checked by a real tailor.</p>
+    <p class="muted small" id="aboutPlatform"></p>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden><div class="modalBox"><p id="modalText"></p><div class="row end"><button class="btn" id="modalNo">Cancel</button><button class="btn danger" id="modalYes">Delete</button></div></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/core.js"></script>
+<script src="js/vision.js"></script>
+<script src="js/tailor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

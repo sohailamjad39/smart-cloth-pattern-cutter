@@ -1,0 +1,23 @@
+{
+  "name": "Smart Cloth Pattern Cutter dataset",
+  "version": "1.0",
+  "seed": 2026,
+  "photos": 7500,
+  "videos": 80,
+  "frames": 4800,
+  "customers": 10000,
+  "raw_rows": 10059,
+  "injected_issues": 10020,
+  "jobs": {
+    "normal": 7528,
+    "tight": 1447,
+    "too_small_by_area": 1025
+  },
+  "splits": {
+    "train": 5278,
+    "val": 1125,
+    "test": 1097
+  },
+  "units": "inch",
+  "seconds_taken": 4445.2
+}
