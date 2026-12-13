@@ -5,7 +5,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt, Inches, RGBColor, Cm
+from docx.shared import Pt, Inches, RGBColor, Cm, Emu
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +13,8 @@ N = json.load(open(os.path.join(ROOT, 'reports', 'eda_numbers.json'), encoding='
 FIG = os.path.join(ROOT, 'reports', 'figures')
 SHOT = os.path.join(ROOT, 'reports', 'screenshots')
 REPO_URL = os.environ.get('REPO_URL', '[repository link: add after upload]')
-NAVY = RGBColor(0x26, 0x22, 0x62)
+NAVY = BLACK = RGBColor(0, 0, 0)
+FONT = 'Times New Roman'
 
 # ---------- short forms: full form is written only the first time a short form is used ----------
 FULL = {
@@ -35,12 +36,16 @@ def expand(text):
 doc = Document()
 sec = doc.sections[0]
 sec.left_margin = sec.right_margin = Cm(2.2); sec.top_margin = sec.bottom_margin = Cm(2)
-st = doc.styles['Normal']; st.font.name = 'Calibri'; st.font.size = Pt(10.5)
-st.element.rPr.rFonts.set(qn('w:eastAsia'), 'Calibri')
+st = doc.styles['Normal']; st.font.name = FONT; st.font.size = Pt(11); st.font.color.rgb = BLACK
+st.element.rPr.rFonts.set(qn('w:eastAsia'), FONT)
 st.paragraph_format.space_after = Pt(4); st.paragraph_format.line_spacing = 1.1
 for name, size in (('Heading 1', 14), ('Heading 2', 12), ('Title', 22)):
-    s = doc.styles[name]; s.font.name = 'Calibri'; s.font.size = Pt(size); s.font.color.rgb = NAVY; s.font.bold = True
-    s.element.rPr.rFonts.set(qn('w:asciiTheme'), 'minorHAnsi') if False else None
+    s = doc.styles[name]; s.font.name = FONT; s.font.size = Pt(size); s.font.color.rgb = BLACK; s.font.bold = True; s.font.italic = False
+    rf = s.element.rPr.rFonts
+    for a in ('w:asciiTheme', 'w:hAnsiTheme', 'w:eastAsiaTheme', 'w:cstheme'): rf.attrib.pop(qn(a), None)
+    for a in ('w:ascii', 'w:hAnsi', 'w:eastAsia', 'w:cs'): rf.set(qn(a), FONT)
+for name in ('List Bullet', 'List Number'):
+    doc.styles[name].font.name = FONT; doc.styles[name].font.color.rgb = BLACK
 
 def para(text, bold_lead=None, style=None, size=None, italic=False, align=None, after=None):
     p = doc.add_paragraph(style=style)
@@ -65,7 +70,7 @@ def table(head, rows, widths=None, size=9):
     t = doc.add_table(rows=1, cols=len(head)); t.style = 'Table Grid'; t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, h in enumerate(head):
         c = t.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(expand(h)); r.bold = True; r.font.size = Pt(size)
-        r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '262262')
+
     for k, row in enumerate(rows):
         cells = t.add_row().cells
         for i, v in enumerate(row):
@@ -76,7 +81,6 @@ def table(head, rows, widths=None, size=9):
             else:
                 r = p.add_run(txt)
             r.font.size = Pt(size)
-            if k % 2: shade(cells[i], 'F3F2FA')
     if widths:
         for row in t.rows:
             for i, w in enumerate(widths): row.cells[i].width = Inches(w)
@@ -97,15 +101,32 @@ def figure(path, caption, width=6.4, crop=None):
 q = N['quality']; det = N['det']
 pct = lambda d, k: d.get(k, 0)
 
-# =============================== TITLE ===============================
-t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = t.add_run('Assignment 3: Problem Definition, Data Understanding and Requirements'); r.bold = True; r.font.size = Pt(16); r.font.color.rgb = NAVY
-t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = t.add_run('Smart Cloth Pattern Cutter'); r.font.size = Pt(13); r.bold = True; r.font.color.rgb = RGBColor(0x7f, 0x15, 0x1a)
-para('Data Science (theory) · BS Software Engineering · National University of Technology (NUTECH), Islamabad', align=WD_ALIGN_PARAGRAPH.CENTER, size=9.5, after=8)
-table(['Group members (roll number)', 'Submitted to', 'Date', 'Repository'],
-      [['Sohail Amjad (F24608046) · Usman Ibadat (F246080XX) · Hashim Tanveer (F24608025) · Farhan Ali (F246080XX) · Hamza Ali (F246080XX)',
-        'Ms. Syeda Hafsa Ali', '13 Dec 2026', REPO_URL]], widths=[3.0, 1.2, 0.9, 1.6])
+# =============================== TITLE PAGE (same layout as our earlier assignments) ===============================
+from docx.enum.text import WD_BREAK
+def tline(parts=(), blank=False):
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.0
+    for txt, bold in parts:
+        r = p.add_run(txt); r.bold = bold; r.font.size = Pt(18); r.font.name = FONT; r.font.color.rgb = BLACK
+    if blank: p.add_run('').font.size = Pt(18)
+    return p
+lp = doc.add_paragraph(); lp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+lp.add_run().add_picture(os.path.join(ROOT, 'reports', 'nutech_logo.png'), width=Emu(1446662))
+tline(blank=True)
+tline([('National University of Technology, Islamabad', True)]); tline(blank=True)
+tline([('Data Science (Theory)', False)]); tline(blank=True)
+tline([('Assignment 3', True)])
+tline([('Problem Definition, Data Understanding and Requirements', False)])
+tline([('Project: Smart Cloth Pattern Cutter', False)]); tline(blank=True)
+tline([('Group Members:', True)])
+for nm, rn in (('Sohail Amjad', 'F24608046'), ('Usman Ibadat', 'F246080XX'), ('Hashim Tanveer', 'F24608025'), ('Farhan Ali', 'F246080XX'), ('Hamza Ali', 'F246080XX')):
+    tline([(f'{nm} ({rn})', False)])
+tline([('Department:', True), (' Software Engineering', False)])
+tline([('Batch:', True), (' 2024', False)])
+tline([('Semester:', True), (' 5th (Fall-2026)', False)])
+tline([('Submitted to:', True), (' Ms. Syeda Hafsa Ali', False)])
+last = tline([('Submission Date:', True), (' December 13, 2026', False)])
+last.add_run().add_break(WD_BREAK.PAGE)
 
 # =============================== PRIOR WORK ===============================
 doc.add_heading('Prior work vs new work', level=1)
@@ -278,5 +299,5 @@ for ref in [
     para(ref, style='List Number', size=9, after=1)
 para('AI tools were used for parts of this work. Every use is listed in AI_USAGE_LOG.md in the repository.', bold_lead='AI use. ', size=9)
 
-out = os.path.join(ROOT, 'reports', 'Assignment-3_Report.docx')
+out = os.environ.get('OUT_DOCX') or os.path.join(ROOT, 'reports', 'Assignment-3_Report.docx')
 doc.save(out); print('saved', out)
